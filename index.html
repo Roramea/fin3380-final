@@ -1,0 +1,190 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1c1a">
+<title>FIN3380 期末 · 期权双语题库</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= HOME ================= -->
+<section id="home">
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow"><span class="dot"></span>FIN*3380 · INTRO TO DERIVATIVES</div>
+      <h1>期权 <span>双语</span> 题库</h1>
+      <p class="sub">Ch. 11 期权价格性质 + Ch. 12 交易策略 · <b id="hero-total">93</b> 道中英对照选择题 · 点选项立刻判分讲解<br>选择、判断、算价钱，练到看见策略就能画出收益图。</p>
+      <div class="exam-strip">
+        <span><b>Ch. 11</b> Properties of Stock Options</span>
+        <span><b>Ch. 12</b> Trading Strategies</span>
+        <span><b>英文题干 + 中文对照</b></span>
+        <span><b>计算题带步骤</b></span>
+      </div>
+    </div>
+    <div class="hero-wave">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none"><path d="M0,24 C240,44 480,2 720,18 C960,34 1200,44 1440,14 L1440,44 L0,44 Z" fill="#f2f6f4"/></svg>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="home-grid">
+      <div class="stats">
+        <div class="stat"><b id="st-total">93</b><span>题库总数</span></div>
+        <div class="stat"><b id="st-done">0</b><span>已做过</span></div>
+        <div class="stat"><b id="st-acc">—</b><span>正确率</span></div>
+        <div class="stat"><b id="st-wrong">0</b><span>错题待清</span></div>
+      </div>
+
+      <div class="panel">
+        <div class="rowhead">
+          <div>
+            <h2>怎么练</h2>
+            <p class="hint">先按章过一遍，再用 40 题模拟找手感，最后只刷错题。</p>
+          </div>
+        </div>
+        <div class="modes" id="modes">
+          <button class="mode active" data-mode="all"><b>全部题库</b><span>按选中章节，打乱顺序</span></button>
+          <button class="mode" data-mode="20"><b>20 题冲刺</b><span>随机抽 20 题，快速热身</span></button>
+          <button class="mode" data-mode="40"><b>40 题模拟</b><span>一次做完，接近考试强度</span></button>
+          <button class="mode" data-mode="wrong"><b>错题重练</b><span>只做之前答错的题</span></button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="rowhead">
+          <div>
+            <h2>章节范围</h2>
+            <p class="hint" id="ch-hint">已选 6 节 · 93 题</p>
+          </div>
+          <div class="linkbtns">
+            <button class="mini" id="ch-all">全选</button>
+            <button class="mini" id="ch-none">清空</button>
+          </div>
+        </div>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="panel">
+        <details class="cheat">
+          <summary><b>核心公式速查</b><span>点开看：平价公式、上下界、策略盈亏</span></summary>
+          <div class="cheatbody">
+            <div class="cheatcol">
+              <h3>Put–Call Parity（无股息欧式）</h3>
+              <p><code>c + K·e<sup>−rT</sup> = p + S₀</code></p>
+              <p>合成股票：<code>c − p + K·e<sup>−rT</sup> = S₀</code><br>
+              合成远期：<code>F = K + (c − p)·e<sup>rT</sup></code></p>
+              <h3>上下界（欧式）</h3>
+              <p><code>max(S₀ − K·e<sup>−rT</sup>, 0) ≤ c ≤ S₀</code><br>
+              <code>max(K·e<sup>−rT</sup> − S₀, 0) ≤ p ≤ K·e<sup>−rT</sup></code></p>
+              <p>美式：<code>C ≤ S₀</code>，<code>P ≤ K</code>；无股息时美式看涨不提前行权。</p>
+            </div>
+            <div class="cheatcol">
+              <h3>策略构成与最大盈亏</h3>
+              <table>
+                <tr><th>策略</th><th>构成</th><th>最大盈利</th></tr>
+                <tr><td>Covered Call</td><td>多股票 + 空看涨</td><td>K − S₀ + c</td></tr>
+                <tr><td>Protective Put</td><td>多股票 + 多看跌</td><td>无上限</td></tr>
+                <tr><td>Bull Call Spread</td><td>多 K₁ 看涨 + 空 K₂ 看涨</td><td>(K₂−K₁) − 净成本</td></tr>
+                <tr><td>Bear Put Spread</td><td>空 K₁ 看跌 + 多 K₂ 看跌</td><td>(K₂−K₁) − 净成本</td></tr>
+                <tr><td>Box Spread</td><td>Bull call + Bear put</td><td>(K₂−K₁)·e<sup>−rT</sup>（欧式）</td></tr>
+                <tr><td>Butterfly</td><td>多 K₁ + 空 2×K₂ + 多 K₃</td><td>(K₃−K₂) − 净成本</td></tr>
+                <tr><td>Straddle</td><td>多同 K 看涨 + 看跌</td><td>无上限（下方 K − 成本）</td></tr>
+                <tr><td>Strangle</td><td>多 K₁ 看跌 + 多 K₂ 看涨</td><td>无上限</td></tr>
+              </table>
+              <p class="tiny">Straddle 盈亏平衡：K ± 总成本；Strangle：K₁ − 成本、K₂ + 成本。</p>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="panel">
+        <div class="options-row">
+          <div class="toggle on" id="zh-toggle">
+            <span class="switch"></span>
+            <span>显示中文翻译 <small style="color:#9aa0b5">（考试是英文，熟练后可关）</small></span>
+          </div>
+          <div class="toggle on" id="instant-toggle">
+            <span class="switch"></span>
+            <span>答完立刻判分</span>
+          </div>
+        </div>
+        <button class="start" id="start-btn">开始刷题</button>
+        <p class="note">答对自动移出错题本，答错自动收录。进度存在本机浏览器里，刷新不丢。键盘 <b>1–4 / A–D</b> 选答案，<b>Enter</b> 下一题。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="quiz" class="hidden">
+  <div class="quizbar">
+    <div class="quizbar-inner">
+      <button class="iconbtn" id="quit-btn" title="退出">←</button>
+      <div class="qprogress">
+        <div class="line">
+          <span><b id="q-count">1 / 20</b> · <span id="q-mode">全部题库</span></span>
+          <span><span id="q-right" style="color:#7ee2b8">✓ 0</span> &nbsp; <span id="q-wrong" style="color:#ff9c93">✗ 0</span></span>
+        </div>
+        <div class="bar"><i id="q-bar"></i></div>
+      </div>
+      <button class="zhbtn" id="zh-btn">中</button>
+    </div>
+  </div>
+
+  <div class="qwrap">
+    <article class="qcard" id="qcard">
+      <div class="qmeta">
+        <div class="qmeta-left">
+          <span class="tag zh-tag" id="q-chapter">期权价格性质</span>
+          <span class="tag calc-tag hidden" id="q-calc">计算</span>
+        </div>
+        <span class="qid" id="q-id">factors-1</span>
+      </div>
+      <h2 class="qen" id="q-en"></h2>
+      <p class="qzh zh" id="q-zh"></p>
+      <div class="options" id="q-options"></div>
+      <div class="feedback" id="q-feedback"></div>
+      <div class="qactions">
+        <span class="kbdhint"><kbd>1</kbd>–<kbd>4</kbd> 选择 · <kbd>Enter</kbd> 下一题</span>
+        <button class="next" id="next-btn" disabled>下一题 →</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= SUMMARY ================= -->
+<section id="summary" class="hidden">
+  <div class="qwrap" style="padding-top:34px">
+    <div class="summary">
+      <div class="score-ring" id="ring"><b id="score-num">0<small>%</small></b></div>
+      <h2 id="sum-title">这轮结束了</h2>
+      <p class="sub" id="sum-sub">做完了 20 题</p>
+      <div class="sumgrid">
+        <div><b id="sum-right">0</b><span>答对</span></div>
+        <div><b id="sum-wrong">0</b><span>答错</span></div>
+        <div><b id="sum-time">0:00</b><span>用时</span></div>
+      </div>
+      <div class="wronglist hidden" id="wronglist">
+        <h3>本轮错题</h3>
+        <div id="wrongitems"></div>
+      </div>
+      <div class="sumbtns">
+        <button class="primary" id="again-btn">再来一轮</button>
+        <button class="ghost" id="wrong-again-btn">重练本轮错题</button>
+        <button class="ghost" id="home-btn">回首页</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script src="questions.js"></script>
+<script src="questions2.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+
